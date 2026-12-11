@@ -10,7 +10,8 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    # 用 Intel 机器：arm64 池子经常排不到（capacity constraints）
+    runs-on: macos-13
     timeout-minutes: 25
     steps:
       - name: Checkout
