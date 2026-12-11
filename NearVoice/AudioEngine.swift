@@ -70,7 +70,7 @@ final class AudioEngine {
             return
         }
         converter = AVAudioConverter(from: inFmt, to: pcm)
-        converter?.sampleRateConverterQuality = .medium
+        converter?.sampleRateConverterQuality = AVAudioQuality.medium.rawValue
         guard converter != nil else {
             NSLog("NV audio: converter init failed")
             return
