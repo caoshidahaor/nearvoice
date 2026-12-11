@@ -10,8 +10,8 @@ on:
 
 jobs:
   build:
-    # 用 Intel 机器：arm64 池子经常排不到（capacity constraints）
-    runs-on: macos-13
+    # macos-13 已于 2025-12-04 下线；x86_64 现在叫 macos-15-intel
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - name: Checkout
