@@ -127,9 +127,11 @@ final class LanLink: NSObject, NetServiceDelegate, NetServiceBrowserDelegate {
         resolving.remove(sender.name)
         guard sender.name != instanceName else { return }
         var name = sender.name
-        if let txt = sender.txtRecordData(), let entry = NetService.dictionary(fromTXTRecord: txt),
-           let nData = entry["n"], let s = String(data: nData, encoding: .utf8), !s.isEmpty {
-            name = s
+        if let txt = sender.txtRecordData() {
+            let entry = NetService.dictionary(fromTXTRecord: txt)
+            if let nData = entry["n"], let s = String(data: nData, encoding: .utf8), !s.isEmpty {
+                name = s
+            }
         }
         guard let ip = Self.firstIPv4(sender.addresses) else { return }
         guard !Self.isLocalIP(ip) else { return }
