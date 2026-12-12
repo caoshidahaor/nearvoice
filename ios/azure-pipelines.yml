@@ -1,8 +1,8 @@
 # Azure Pipelines：没有 Mac / 没有 GitHub 时的 iOS 云构建
-# 产出「未签名 ipa」，下载后用 iLoader 用自己的 Apple ID 签名安装。
+# 产出「未签名 ipa」，下载后用 iLoader / Sideloadly 签名安装。
 #
-# 用法：Azure DevOps → 新建组织 → 新建 public 项目 → 把本目录内容推进 Repo
-#      → Pipelines → New pipeline → 选 Existing Azure Pipelines YAML → 选本文件 → Run
+# 注意：Azure DevOps 新建组织自 2024 年起要求绑定 Azure 订阅（需信用卡），
+#       没有卡的话这条路走不通，建议用 GitHub Actions 或 Codemagic。
 
 trigger: none
 pr: none
@@ -21,7 +21,7 @@ steps:
   - script: |
       set -euo pipefail
       xcodebuild \
-        -project NearVoice.xcodeproj \
+        -project ios/NearVoice.xcodeproj \
         -scheme NearVoice \
         -configuration Release \
         -sdk iphoneos \
@@ -52,7 +52,6 @@ steps:
       contents: 'NearVoice-unsigned.ipa'
       targetFolder: '$(Build.ArtifactStagingDirectory)'
 
-  # 用经典 PublishBuildArtifacts，方便用 REST 直接下载
   - task: PublishBuildArtifacts@1
     displayName: '发布产物'
     inputs:

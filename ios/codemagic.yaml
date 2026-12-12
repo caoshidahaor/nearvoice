@@ -1,0 +1,52 @@
+# Codemagic 云构建：不需要信用卡、不需要 GitHub 的 macOS 机器
+# 免费额度 500 分钟/月，一次构建约 3 分钟
+#
+# 用法：Codemagic 用邮箱注册 → 连接一个代码仓库（Bitbucket / GitLab 都免费）
+#      → 新建 App → 选本仓库（根目录就是这个文件）→ Start new build
+
+workflows:
+  ios-unsigned:
+    name: NearVoice 未签名 ipa
+    instance_type: mac_mini_m1
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      vars:
+        SCHEME: NearVoice
+        PROJ: ios/NearVoice.xcodeproj
+    scripts:
+      - name: 检查工具链
+        script: |
+          xcodebuild -version
+          xcode-select -p
+
+      - name: 编译（不签名）
+        script: |
+          set -euo pipefail
+          xcodebuild \
+            -project "$PROJ" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: 打成 ipa
+        script: |
+          set -euo pipefail
+          APP="build/Build/Products/Release-iphoneos/NearVoice.app"
+          test -d "$APP"
+          rm -rf out NearVoice-unsigned.ipa
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          cd out
+          zip -qry ../NearVoice-unsigned.ipa Payload
+          cd ..
+          ls -lh NearVoice-unsigned.ipa
+
+    artifacts:
+      - NearVoice-unsigned.ipa

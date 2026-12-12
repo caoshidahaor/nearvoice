@@ -1,7 +1,10 @@
 build/
 DerivedData/
-*.xcuserstate
-xcuserdata/
-.DS_Store
-*.ipa
 out/
+*.ipa
+*.apk
+*.apk.idsig
+xcuserdata/
+*.xcuserstate
+.DS_Store
+Thumbs.db

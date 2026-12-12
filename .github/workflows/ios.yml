@@ -1,7 +1,8 @@
 name: build-ios-ipa
 
-# 在 GitHub 的免费 macOS 机器上把 Xcode 工程编成「未签名 ipa」，
-# 下载后用自己的 Apple ID（iLoader / Sideloadly）签名安装。
+# 在 GitHub 免费 macOS 机器上编出「未签名 ipa」，下载后用自己的 Apple ID 签名安装。
+# 注意：label 用 macos-15-intel —— macos-13 已于 2025-12-04 下线，
+#       macos-15 / macos-14 是 arm64 池，常有 capacity 排队。
 
 on:
   workflow_dispatch:
@@ -10,9 +11,8 @@ on:
 
 jobs:
   build:
-    # macos-13 已于 2025-12-04 下线；x86_64 现在叫 macos-15-intel
     runs-on: macos-15-intel
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild \
-            -project NearVoice.xcodeproj \
+            -project ios/NearVoice.xcodeproj \
             -scheme NearVoice \
             -configuration Release \
             -sdk iphoneos \
